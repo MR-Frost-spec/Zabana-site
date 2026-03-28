@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZABANA — International Grandeur DJ Service</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Tenor+Sans&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --burgundy: #6B1E3C;
+    --burgundy-light: #8B2A50;
+    --burgundy-deep: #4A1228;
+    --cream: #F5F0E8;
+    --cream-dim: #E8E0D0;
+    --black: #0A0A0A;
+    --charcoal: #141414;
+    --grey: #888;
+    --white: #fff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    position: fixed;
+    width: 8px; height: 8px;
+    background: var(--burgundy);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 32px; height: 32px;
+    border: 1px solid rgba(107,30,60,0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s ease, width 0.3s, height 0.3s, border-color 0.3s;
+    transform: translate(-50%, -50%);
+  }
+  a:hover ~ .cursor-ring, button:hover ~ .cursor-ring {
+    width: 48px; height: 48px;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 60px;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.95), transparent);
+  }
+  .nav-logo {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.35em;
+    color: var(--cream);
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--grey);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--cream); }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 50%, rgba(107,30,60,0.18) 0%, transparent 65%),
+                radial-gradient(ellipse at 20% 80%, rgba(107,30,60,0.08) 0%, transparent 50%),
+                var(--black);
+  }
+
+  /* Starburst SVG */
+  .starburst {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    opacity: 0.07;
+    animation: slowSpin 80s linear infinite;
+  }
+  .starburst-inner {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    opacity: 0.12;
+    animation: slowSpin 40s linear infinite reverse;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  @keyframes slowSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    animation: fadeUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-subtitle {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.5em;
+    color: var(--burgundy-light);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    animation: fadeUp 1.4s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(80px, 14vw, 160px);
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    line-height: 0.9;
+    color: var(--cream);
+    animation: fadeUp 1.4s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .hero-tagline {
+    font-style: italic;
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--grey);
+    letter-spacing: 0.05em;
+    margin-top: 28px;
+    animation: fadeUp 1.4s 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .hero-genres {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    margin-top: 36px;
+    animation: fadeUp 1.4s 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .genre-tag {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.35);
+    border: 1px solid rgba(107,30,60,0.3);
+    padding: 6px 16px;
+  }
+
+  .hero-cta {
+    margin-top: 56px;
+    animation: fadeUp 1.4s 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--cream);
+    border: 1px solid var(--burgundy);
+    padding: 16px 48px;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.4s;
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--burgundy);
+    transform: translateX(-101%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: -1;
+  }
+  .btn-primary:hover::before { transform: translateX(0); }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    animation: fadeUp 1.4s 0.8s both;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--burgundy));
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.1); }
+  }
+  .scroll-text {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 8px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.3);
+  }
+
+  /* DIVIDER */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 60px;
+    margin: 0 auto;
+    max-width: 1200px;
+  }
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: rgba(107,30,60,0.25);
+  }
+  .divider-star {
+    color: var(--burgundy);
+    font-size: 10px;
+    letter-spacing: 6px;
+  }
+
+  /* ABOUT */
+  .about {
+    padding: 140px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 100px;
+    align-items: center;
+  }
+
+  .section-label {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--burgundy-light);
+    margin-bottom: 36px;
+  }
+
+  .about-left h2 {
+    font-size: clamp(44px, 5vw, 72px);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--cream);
+  }
+  .about-left h2 em {
+    font-style: italic;
+    color: var(--burgundy-light);
+  }
+
+  .about-right p {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: rgba(245,240,232,0.65);
+    margin-bottom: 24px;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 60px;
+    padding-top: 50px;
+    border-top: 1px solid rgba(107,30,60,0.2);
+  }
+  .stat-number {
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-top: 8px;
+  }
+
+  /* SERVICES */
+  .services {
+    padding: 100px 60px 140px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 70px;
+  }
+
+  .services-header h2 {
+    font-size: clamp(40px, 4vw, 62px);
+    font-weight: 300;
+    line-height: 1.1;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .service-card {
+    background: var(--charcoal);
+    padding: 52px 44px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 2px;
+    width: 0;
+    background: var(--burgundy);
+    transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .service-card:hover { background: #1a1a1a; }
+  .service-card:hover::before { width: 100%; }
+
+  .service-number {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--burgundy);
+    margin-bottom: 32px;
+  }
+  .service-title {
+    font-size: 26px;
+    font-weight: 300;
+    margin-bottom: 16px;
+    color: var(--cream);
+  }
+  .service-desc {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: rgba(245,240,232,0.45);
+  }
+
+  /* BOOKING */
+  .booking {
+    padding: 120px 60px;
+    background: linear-gradient(135deg, var(--burgundy-deep) 0%, #1e0a14 50%, var(--charcoal) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .booking::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(107,30,60,0.2) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .booking-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .booking h2 {
+    font-size: clamp(44px, 5vw, 72px);
+    font-weight: 300;
+    line-height: 1.05;
+    margin-bottom: 16px;
+  }
+  .booking h2 em {
+    font-style: italic;
+    color: rgba(245,240,232,0.45);
+  }
+
+  .booking-sub {
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(245,240,232,0.5);
+    margin-bottom: 60px;
+    font-style: italic;
+  }
+
+  .form-group {
+    margin-bottom: 28px;
+  }
+  .form-label {
+    display: block;
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.4);
+    margin-bottom: 10px;
+  }
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(107,30,60,0.3);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 300;
+    padding: 16px 20px;
+    outline: none;
+    transition: border-color 0.3s, background 0.3s;
+    -webkit-appearance: none;
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color: rgba(245,240,232,0.2); }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--burgundy);
+    background: rgba(107,30,60,0.08);
+  }
+  .form-select { cursor: pointer; }
+  .form-select option { background: var(--charcoal); }
+  .form-textarea { height: 130px; resize: none; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .form-submit {
+    margin-top: 40px;
+    width: 100%;
+    background: var(--burgundy);
+    color: var(--cream);
+    border: none;
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    padding: 20px;
+    cursor: pointer;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .form-submit:hover { background: var(--burgundy-light); }
+
+  /* FOOTER */
+  footer {
+    padding: 70px 60px;
+    border-top: 1px solid rgba(107,30,60,0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.35em;
+    color: var(--cream);
+  }
+  .footer-tagline {
+    font-style: italic;
+    font-size: 14px;
+    color: var(--grey);
+  }
+  .footer-contact {
+    font-family: 'Tenor Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    color: var(--grey);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-contact:hover { color: var(--burgundy-light); }
+
+  /* SCROLL ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 24px 28px; }
+    .nav-links { display: none; }
+    .about { grid-template-columns: 1fr; gap: 50px; padding: 80px 28px; }
+    .services { padding: 60px 28px 100px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .services-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .booking { padding: 80px 28px; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 20px; text-align: center; padding: 50px 28px; }
+    .about-stats { grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .section-divider { padding: 0 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">ZABANA</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#booking">Book Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Starburst background -->
+  <svg class="starburst" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(0deg);">
+    <g transform="translate(200,200)" fill="none" stroke="#6B1E3C" stroke-width="0.5">
+      <script>
+      </script>
+    </g>
+    <!-- Starburst rays -->
+    <g transform="translate(200,200)" stroke="#8B2A50" stroke-width="0.6">
+      <line x1="0" y1="0" x2="0" y2="-200" opacity="0.8"/>
+      <line x1="0" y1="0" x2="0" y2="200" opacity="0.8"/>
+      <line x1="0" y1="0" x2="200" y2="0" opacity="0.8"/>
+      <line x1="0" y1="0" x2="-200" y2="0" opacity="0.8"/>
+      <line x1="0" y1="0" x2="141" y2="-141" opacity="0.7"/>
+      <line x1="0" y1="0" x2="141" y2="141" opacity="0.7"/>
+      <line x1="0" y1="0" x2="-141" y2="-141" opacity="0.7"/>
+      <line x1="0" y1="0" x2="-141" y2="141" opacity="0.7"/>
+      <line x1="0" y1="0" x2="76" y2="-190" opacity="0.5"/>
+      <line x1="0" y1="0" x2="190" y2="-76" opacity="0.5"/>
+      <line x1="0" y1="0" x2="190" y2="76" opacity="0.5"/>
+      <line x1="0" y1="0" x2="76" y2="190" opacity="0.5"/>
+      <line x1="0" y1="0" x2="-76" y2="190" opacity="0.5"/>
+      <line x1="0" y1="0" x2="-190" y2="76" opacity="0.5"/>
+      <line x1="0" y1="0" x2="-190" y2="-76" opacity="0.5"/>
+      <line x1="0" y1="0" x2="-76" y2="-190" opacity="0.5"/>
+      <line x1="0" y1="0" x2="38" y2="-197" opacity="0.3"/>
+      <line x1="0" y1="0" x2="160" y2="-120" opacity="0.3"/>
+      <line x1="0" y1="0" x2="197" y2="-38" opacity="0.3"/>
+      <line x1="0" y1="0" x2="197" y2="38" opacity="0.3"/>
+      <line x1="0" y1="0" x2="160" y2="120" opacity="0.3"/>
+      <line x1="0" y1="0" x2="38" y2="197" opacity="0.3"/>
+      <line x1="0" y1="0" x2="-38" y2="197" opacity="0.3"/>
+      <line x1="0" y1="0" x2="-160" y2="120" opacity="0.3"/>
+      <line x1="0" y1="0" x2="-197" y2="38" opacity="0.3"/>
+      <line x1="0" y1="0" x2="-197" y2="-38" opacity="0.3"/>
+      <line x1="0" y1="0" x2="-160" y2="-120" opacity="0.3"/>
+      <line x1="0" y1="0" x2="-38" y2="-197" opacity="0.3"/>
+    </g>
+  </svg>
+
+  <div class="hero-content">
+    <p class="hero-subtitle">✦ ✦ ✦ &nbsp; International Grandeur DJ Service &nbsp; ✦ ✦ ✦</p>
+    <h1 class="hero-title">ZABANA</h1>
+    <p class="hero-tagline">Creating the right feeling for the right moment</p>
+    <div class="hero-genres">
+      <span class="genre-tag">House</span>
+      <span class="genre-tag">Techno</span>
+      <span class="genre-tag">Afro</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#booking" class="btn-primary">Book Us</a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span class="scroll-text">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="section-divider">
+  <div class="divider-line"></div>
+  <span class="divider-star">✦ ✦ ✦</span>
+  <div class="divider-line"></div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left reveal">
+    <p class="section-label">Who We Are</p>
+    <h2>Born from<br><em>passion</em><br>& energy</h2>
+    <div class="about-stats">
+      <div>
+        <div class="stat-number">2</div>
+        <div class="stat-label">DJ's</div>
+      </div>
+      <div>
+        <div class="stat-number">3</div>
+        <div class="stat-label">Genres</div>
+      </div>
+      <div>
+        <div class="stat-number">∞</div>
+        <div class="stat-label">Vibes</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-right reveal reveal-delay-2">
+    <p>Zabana is a DJ project created by two friends with a shared passion for music, energy, and creating the right atmosphere. The idea behind Zabana is simple: to build a platform where people can get to know who we are, what we bring, and make it easy to book us for the right events.</p>
+    <p>We are still early in the process, but the vision is clear. Zabana is about good vibes, strong musical identity, and creating memorable experiences through sound.</p>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="section-divider">
+  <div class="divider-line"></div>
+  <span class="divider-star">✦</span>
+  <div class="divider-line"></div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header reveal">
+    <div>
+      <p class="section-label">What We Offer</p>
+      <h2>Every event<br><em>deserves the<br>right sound</em></h2>
+    </div>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-number">01</div>
+      <div class="service-title">Beach & Outdoor</div>
+      <div class="service-desc">Sunset sessions, beach clubs, and open-air events. We read the crowd and the sky — and we set the tone for the moment.</div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-number">02</div>
+      <div class="service-title">Private Events</div>
+      <div class="service-desc">Birthdays, celebrations, and exclusive gatherings. A curated set tailored to your taste, your guests, your night.</div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-number">03</div>
+      <div class="service-title">Club & Venue</div>
+      <div class="service-desc">High-energy floor-fillers to deep atmospheric sets. We bring the full range — House, Techno, Afro — and we make it move.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="booking-inner">
+    <p class="section-label reveal">Get In Touch</p>
+    <h2 class="reveal">Book <em>Zabana</em></h2>
+    <p class="booking-sub reveal">Tell us about your event and we'll get back to you</p>
+
+    <form onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group reveal">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-input" placeholder="Name" required>
+        </div>
+        <div class="form-group reveal reveal-delay-1">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" placeholder="your@email.com" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group reveal">
+          <label class="form-label">Event Date</label>
+          <input type="date" class="form-input" required>
+        </div>
+        <div class="form-group reveal reveal-delay-1">
+          <label class="form-label">Event Type</label>
+          <select class="form-select form-input">
+            <option value="">Select type</option>
+            <option>Beach / Outdoor</option>
+            <option>Private Party</option>
+            <option>Club / Venue</option>
+            <option>Corporate</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group reveal">
+        <label class="form-label">Tell Us More</label>
+        <textarea class="form-textarea" placeholder="Location, number of guests, vibe you're going for..."></textarea>
+      </div>
+      <button type="submit" class="form-submit reveal">Send Booking Request</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">ZABANA</div>
+    <div class="footer-tagline" style="margin-top:8px">International Grandeur DJ Service</div>
+  </div>
+  <div style="font-family:'Tenor Sans',sans-serif;font-size:9px;letter-spacing:0.35em;color:var(--grey);text-transform:uppercase;">
+    House &nbsp;·&nbsp; Techno &nbsp;·&nbsp; Afro
+  </div>
+  <a href="mailto:nfrost002@gmail.com" class="footer-contact">nfrost002@gmail.com</a>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    setTimeout(() => {
+      ring.style.left = e.clientX + 'px';
+      ring.style.top = e.clientY + 'px';
+    }, 80);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = 'Request Sent ✦';
+    btn.style.background = '#4A1228';
+    setTimeout(() => {
+      btn.textContent = 'Send Booking Request';
+      btn.style.background = '';
+    }, 3000);
+  }
+
+  // Starburst spin via CSS handled, no JS needed
+</script>
+</body>
+</html>
